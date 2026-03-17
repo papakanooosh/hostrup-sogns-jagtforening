@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktiviteter — Hostrup Sogns Jagtforening</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { DEFAULT: '#2D4A3E', dark: '#1C2E28', light: '#3D6354' },
+            earth: { DEFAULT: '#8B6F47', light: '#A68A64' },
+            rust: { DEFAULT: '#B85C38', dark: '#9A4D2F' },
+            neutral: { dark: '#2A2A2A', mid: '#6B6B6B', light: '#F5F3EF' },
+            'bg-tint': '#FAFAF8',
+          },
+          fontFamily: {
+            display: ['"Crimson Pro"', 'serif'],
+            body: ['"Source Sans 3"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: #2A2A2A; line-height: 1.7; background: #FAFAF8; }
+
+    .shadow-elevated { box-shadow: 0 2px 6px rgba(45,74,62,0.1), 0 4px 12px rgba(45,74,62,0.08), 0 8px 20px rgba(45,74,62,0.04); }
+    .shadow-floating { box-shadow: 0 4px 12px rgba(45,74,62,0.12), 0 8px 24px rgba(45,74,62,0.1), 0 16px 40px rgba(45,74,62,0.06); }
+
+    .btn-spring { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-out; }
+    .btn-spring:hover { transform: scale(1.03); }
+    .btn-spring:active { transform: scale(0.97); }
+
+    .card-hover { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-out; }
+    .card-hover:hover { transform: translateY(-4px) scale(1.01); }
+
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #B85C38; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; }
+    .fade-up-d2 { animation-delay: 0.2s; }
+
+    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease-out; }
+    .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+    h1, h2, h3 { font-family: 'Crimson Pro', serif; letter-spacing: -0.03em; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-bg-tint/97 backdrop-blur-md">
+    <div style="box-shadow: 0 1px 3px rgba(45,74,62,0.08), 0 2px 8px rgba(45,74,62,0.06);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <a href="index.html" class="flex items-center gap-3 btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">
+            <div class="w-10 h-10 rounded-full bg-forest flex items-center justify-center"><span class="font-display text-white font-bold text-lg">H</span></div>
+            <span class="font-display text-forest-dark font-bold text-xl hidden sm:block">Hostrup Jagt</span>
+          </a>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Forside</a>
+            <a href="om-foreningen.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Om Foreningen</a>
+            <a href="aktiviteter.html" class="nav-link active font-body font-medium text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Aktiviteter</a>
+            <a href="kontakt.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Kontakt</a>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="kontakt.html" class="hidden md:inline-flex items-center px-6 py-2.5 bg-rust text-white font-body font-semibold text-sm rounded-lg shadow-elevated btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth">Bliv Medlem</a>
+            <button id="burger" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth" aria-label="Åbn menu">
+              <svg class="w-6 h-6 text-forest-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-50 bg-forest-dark/40 backdrop-blur-sm"></div>
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 z-50 w-72 bg-bg-tint p-8 flex flex-col gap-6">
+    <button id="closeMenu" class="self-end w-10 h-10 flex items-center justify-center rounded-lg btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth" aria-label="Luk menu">
+      <svg class="w-6 h-6 text-forest-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="flex flex-col gap-4 mt-4">
+      <a href="index.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring rounded">Forside</a>
+      <a href="om-foreningen.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring rounded">Om Foreningen</a>
+      <a href="aktiviteter.html" class="font-display text-2xl text-forest-dark font-semibold btn-spring rounded">Aktiviteter</a>
+      <a href="kontakt.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring rounded">Kontakt</a>
+    </div>
+    <a href="kontakt.html" class="mt-auto inline-flex items-center justify-center px-6 py-3 bg-rust text-white font-body font-semibold rounded-lg shadow-elevated btn-spring">Bliv Medlem</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, #1C2E28 0%, #2D4A3E 50%, #3D6354 100%);"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <nav class="font-body text-sm text-white/50 mb-6 fade-up">
+        <a href="index.html" class="hover:text-white btn-spring rounded">Forside</a>
+        <span class="mx-2">/</span>
+        <span class="text-white/80">Aktiviteter</span>
+      </nav>
+      <h1 class="fade-up fade-up-d1 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">Aktiviteter</h1>
+      <p class="fade-up fade-up-d2 font-body text-lg text-white/70 max-w-2xl mt-4">Jagter, bankospil og sociale arrangementer — der er altid noget at se frem til.</p>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="py-24 lg:py-32 bg-bg-tint">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="inline-block font-body text-sm font-semibold text-earth uppercase tracking-widest mb-4">Kalender</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-dark leading-tight">Kommende Arrangementer</h2>
+      </div>
+
+      <!-- Event 1: Bankospil Oktober -->
+      <div class="card-hover bg-white rounded-2xl shadow-elevated overflow-hidden mb-8">
+        <div class="grid lg:grid-cols-5 items-stretch">
+          <div class="lg:col-span-2 h-56 lg:h-auto" style="background: linear-gradient(135deg, #8B6F47 0%, #A68A64 50%, #B85C38 100%);"></div>
+          <div class="lg:col-span-3 p-8 lg:p-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-block bg-rust text-white font-body font-semibold text-xs px-3 py-1.5 rounded-full">Oktober 2025</span>
+              <span class="inline-block bg-forest/10 text-forest font-body font-medium text-xs px-3 py-1.5 rounded-full">Social</span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold text-forest-dark mb-3">Bankospil</h3>
+            <p class="font-body text-neutral-mid text-base leading-relaxed mb-4">
+              Kom og vær med til en hyggelig aften med bankospil. Der er gratis kaffe og kage, og vi har lotterisalg med fine præmier. Tag familien og vennerne med — alle er velkomne!
+            </p>
+            <div class="flex flex-wrap gap-6 font-body text-sm text-neutral-mid">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                <span>Oktober 2025</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kl. 19:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span>Forsamlingshuset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2: Drivjagt -->
+      <div class="card-hover bg-white rounded-2xl shadow-elevated overflow-hidden mb-8">
+        <div class="grid lg:grid-cols-5 items-stretch">
+          <div class="lg:col-span-3 p-8 lg:p-10 order-2 lg:order-1">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-block bg-rust text-white font-body font-semibold text-xs px-3 py-1.5 rounded-full">1. November 2025</span>
+              <span class="inline-block bg-forest/10 text-forest font-body font-medium text-xs px-3 py-1.5 rounded-full">Jagt</span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold text-forest-dark mb-3">Drivjagt</h3>
+            <p class="font-body text-neutral-mid text-base leading-relaxed mb-4">
+              Vores årlige drivjagt samler jægere fra hele området. En dag i skovens dybder med godt selskab, frisk luft og fælles oplevelser. Frokost og drikkevarer er inkluderet.
+            </p>
+            <div class="flex flex-wrap gap-6 font-body text-sm text-neutral-mid">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                <span>1. november 2025</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kl. 08:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span>Hostrup Skov</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-2 h-56 lg:h-auto order-1 lg:order-2" style="background: linear-gradient(135deg, #2D4A3E 0%, #3D6354 50%, #1C2E28 100%);"></div>
+        </div>
+      </div>
+
+      <!-- Event 3: Rævejagt -->
+      <div class="card-hover bg-white rounded-2xl shadow-elevated overflow-hidden mb-8">
+        <div class="grid lg:grid-cols-5 items-stretch">
+          <div class="lg:col-span-2 h-56 lg:h-auto" style="background: linear-gradient(135deg, #1C2E28 0%, #2D4A3E 50%, #3D6354 100%);"></div>
+          <div class="lg:col-span-3 p-8 lg:p-10">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="inline-block bg-rust text-white font-body font-semibold text-xs px-3 py-1.5 rounded-full">27. December 2025</span>
+              <span class="inline-block bg-forest/10 text-forest font-body font-medium text-xs px-3 py-1.5 rounded-full">Jagt</span>
+            </div>
+            <h3 class="font-display text-2xl font-semibold text-forest-dark mb-3">Rævejagt</h3>
+            <p class="font-body text-neutral-mid text-base leading-relaxed mb-4">
+              Traditionel rævejagt mellem jul og nytår. En fantastisk afslutning på jagtsæsonen, hvor vi samles i den friske vinterluft. Efterfølgende er der varme drikke og hygge.
+            </p>
+            <div class="flex flex-wrap gap-6 font-body text-sm text-neutral-mid">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                <span>27. december 2025</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kl. 09:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-earth" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                <span>Mødested oplyses</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regular Activities -->
+  <section class="py-24 lg:py-32 bg-neutral-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="mb-16">
+        <span class="inline-block font-body text-sm font-semibold text-earth uppercase tracking-widest mb-4">Faste aktiviteter</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-dark leading-tight">Gennem hele året</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated">
+          <div class="w-12 h-12 rounded-xl bg-earth/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-earth" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-2">Bankospil</h3>
+          <p class="font-body text-neutral-mid text-base">Regelmæssige bankospil-aftener med gratis kaffe, kage og lotterisalg. En hyggelig tradition for hele familien.</p>
+        </div>
+
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated">
+          <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-forest" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-2">Sæsonjagter</h3>
+          <p class="font-body text-neutral-mid text-base">Drivjagter, rævejagter og andre jagter arrangeres i løbet af sæsonen. Alle medlemmer er velkomne.</p>
+        </div>
+
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated">
+          <div class="w-12 h-12 rounded-xl bg-rust/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-rust" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-2">Sociale Sammenkomster</h3>
+          <p class="font-body text-neutral-mid text-base">Generalforsamling, sommerfest og andre sociale arrangementer, der styrker fællesskabet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-neutral-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><span class="font-display text-white font-bold text-lg">H</span></div>
+            <span class="font-display text-white font-bold text-xl">Hostrup Jagt</span>
+          </div>
+          <p class="font-body text-neutral-light/60 text-sm leading-relaxed">Hostrup Sogns Jagtforening — tradition, fællesskab og naturoplevelser i Sydvestjylland.</p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-semibold text-white mb-4">Genveje</h4>
+          <ul class="space-y-2">
+            <li><a href="om-foreningen.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block rounded">Om Foreningen</a></li>
+            <li><a href="aktiviteter.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block rounded">Aktiviteter</a></li>
+            <li><a href="kontakt.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block rounded">Kontakt</a></li>
+            <li><a href="#" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block rounded">Vedtægter</a></li>
+            <li><a href="#" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block rounded">Privatlivspolitik</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-semibold text-white mb-4">Kontakt</h4>
+          <div class="space-y-2 font-body text-sm text-neutral-light/60">
+            <p>Vestre Kravnsøvej</p>
+            <p>6710 Esbjerg V</p>
+            <p class="mt-3"><a href="mailto:kontakt@hostrupsognsjagtforening.dk" class="hover:text-white btn-spring inline-block rounded">kontakt@hostrupsognsjagtforening.dk</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-12 pt-8 text-center">
+        <p class="font-body text-xs text-neutral-light/40">&copy; 2026 Hostrup Sogns Jagtforening. Alle rettigheder forbeholdes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    function openMenu() { mobileMenu.classList.add('open'); mobileOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMenuFn() { mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    burger.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFn);
+    mobileOverlay.addEventListener('click', closeMenuFn);
+  </script>
+</body>
+</html>

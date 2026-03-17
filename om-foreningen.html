@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om Foreningen — Hostrup Sogns Jagtforening</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { DEFAULT: '#2D4A3E', dark: '#1C2E28', light: '#3D6354' },
+            earth: { DEFAULT: '#8B6F47', light: '#A68A64' },
+            rust: { DEFAULT: '#B85C38', dark: '#9A4D2F' },
+            neutral: { dark: '#2A2A2A', mid: '#6B6B6B', light: '#F5F3EF' },
+            'bg-tint': '#FAFAF8',
+          },
+          fontFamily: {
+            display: ['"Crimson Pro"', 'serif'],
+            body: ['"Source Sans 3"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: #2A2A2A; line-height: 1.7; background: #FAFAF8; }
+
+    .shadow-elevated {
+      box-shadow: 0 2px 6px rgba(45,74,62,0.1), 0 4px 12px rgba(45,74,62,0.08), 0 8px 20px rgba(45,74,62,0.04);
+    }
+    .shadow-floating {
+      box-shadow: 0 4px 12px rgba(45,74,62,0.12), 0 8px 24px rgba(45,74,62,0.1), 0 16px 40px rgba(45,74,62,0.06);
+    }
+
+    .btn-spring {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-out;
+    }
+    .btn-spring:hover { transform: scale(1.03); }
+    .btn-spring:active { transform: scale(0.97); }
+
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease-out;
+    }
+    .card-hover:hover { transform: translateY(-4px) scale(1.01); }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+      background: #B85C38; transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; }
+    .fade-up-d2 { animation-delay: 0.2s; }
+    .fade-up-d3 { animation-delay: 0.3s; }
+    .fade-up-d4 { animation-delay: 0.4s; }
+    .fade-up-d5 { animation-delay: 0.5s; }
+
+    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease-out; }
+    .mobile-overlay.open { opacity: 1; pointer-events: auto; }
+
+    h1, h2, h3 { font-family: 'Crimson Pro', serif; letter-spacing: -0.03em; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-bg-tint/97 backdrop-blur-md">
+    <div style="box-shadow: 0 1px 3px rgba(45,74,62,0.08), 0 2px 8px rgba(45,74,62,0.06);">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <a href="index.html" class="flex items-center gap-3 btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">
+            <div class="w-10 h-10 rounded-full bg-forest flex items-center justify-center">
+              <span class="font-display text-white font-bold text-lg">H</span>
+            </div>
+            <span class="font-display text-forest-dark font-bold text-xl hidden sm:block">Hostrup Jagt</span>
+          </a>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Forside</a>
+            <a href="om-foreningen.html" class="nav-link active font-body font-medium text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Om Foreningen</a>
+            <a href="aktiviteter.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Aktiviteter</a>
+            <a href="kontakt.html" class="nav-link font-body font-medium text-neutral-mid hover:text-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Kontakt</a>
+          </div>
+          <div class="flex items-center gap-4">
+            <a href="kontakt.html" class="hidden md:inline-flex items-center px-6 py-2.5 bg-rust text-white font-body font-semibold text-sm rounded-lg shadow-elevated btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth">Bliv Medlem</a>
+            <button id="burger" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth" aria-label="Åbn menu">
+              <svg class="w-6 h-6 text-forest-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileOverlay" class="mobile-overlay fixed inset-0 z-50 bg-forest-dark/40 backdrop-blur-sm"></div>
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 z-50 w-72 bg-bg-tint p-8 flex flex-col gap-6">
+    <button id="closeMenu" class="self-end w-10 h-10 flex items-center justify-center rounded-lg btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth" aria-label="Luk menu">
+      <svg class="w-6 h-6 text-forest-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="flex flex-col gap-4 mt-4">
+      <a href="index.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Forside</a>
+      <a href="om-foreningen.html" class="font-display text-2xl text-forest-dark font-semibold btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Om Foreningen</a>
+      <a href="aktiviteter.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Aktiviteter</a>
+      <a href="kontakt.html" class="font-display text-2xl text-neutral-mid hover:text-forest-dark btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth rounded">Kontakt</a>
+    </div>
+    <a href="kontakt.html" class="mt-auto inline-flex items-center justify-center px-6 py-3 bg-rust text-white font-body font-semibold rounded-lg shadow-elevated btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth">Bliv Medlem</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
+    <div class="absolute inset-0" style="background: linear-gradient(135deg, #1C2E28 0%, #2D4A3E 50%, #3D6354 100%);"></div>
+    <div class="absolute inset-0 bg-forest-dark/20 mix-blend-multiply"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <nav class="font-body text-sm text-white/50 mb-6 fade-up">
+        <a href="index.html" class="hover:text-white btn-spring focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Forside</a>
+        <span class="mx-2">/</span>
+        <span class="text-white/80">Om Foreningen</span>
+      </nav>
+      <h1 class="fade-up fade-up-d1 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
+        Om Foreningen
+      </h1>
+      <p class="fade-up fade-up-d2 font-body text-lg text-white/70 max-w-2xl mt-4">
+        Lær os at kende — vores historie, værdier og de mennesker, der driver foreningen.
+      </p>
+    </div>
+  </section>
+
+  <!-- History / About Section -->
+  <section class="py-24 lg:py-32 bg-bg-tint">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="inline-block font-body text-sm font-semibold text-earth uppercase tracking-widest mb-4">Vores historie</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-dark leading-tight mb-6">
+            Mange års tradition i Hostrup Sogn
+          </h2>
+          <p class="font-body text-neutral-mid text-lg leading-relaxed mb-6">
+            Hostrup Sogns Jagtforening har i mange årtier samlet jagtinteresserede i lokalområdet omkring Esbjerg. Foreningen blev grundlagt af en gruppe passionerede jægere, som ønskede at skabe et fællesskab baseret på respekt for naturen og de danske jagttraditioner.
+          </p>
+          <p class="font-body text-neutral-mid text-lg leading-relaxed mb-6">
+            I dag er foreningen et aktivt samlingspunkt, der arrangerer alt fra drivjagter og rævejagter til sociale arrangementer som bankospil med kaffe og kage. Vi værdsætter fællesskabet og den gode tone — og vi byder altid nye medlemmer velkommen.
+          </p>
+          <p class="font-body text-neutral-mid text-lg leading-relaxed">
+            Vores aktiviteter foregår i de smukke naturområder omkring Hostrup Sogn, hvor skov, mark og eng danner rammen om uforglemmelige oplevelser i det fri.
+          </p>
+        </div>
+        <div class="relative rounded-2xl overflow-hidden shadow-floating">
+          <div class="w-full h-80 lg:h-[28rem]" style="background:
+            radial-gradient(ellipse at 40% 60%, rgba(139,111,71,0.25) 0%, transparent 60%),
+            radial-gradient(ellipse at 60% 40%, rgba(61,99,84,0.3) 0%, transparent 50%),
+            linear-gradient(160deg, #1C2E28 0%, #2D4A3E 40%, #8B6F47 100%);"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/40 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Statement -->
+  <section class="py-20 lg:py-28 bg-neutral-light relative overflow-hidden">
+    <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 50%, rgba(45,74,62,0.04) 0%, transparent 70%);"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-8 text-center">
+      <div class="w-12 h-0.5 bg-earth mx-auto mb-8"></div>
+      <blockquote class="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-forest-dark leading-snug italic mb-8">
+        "Vi tror på, at jagten er mere end en hobby — det er en livsstil, et fællesskab og en dyb respekt for den natur, vi er en del af."
+      </blockquote>
+      <div class="w-12 h-0.5 bg-earth mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- Board Members -->
+  <section class="py-24 lg:py-32 bg-bg-tint">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block font-body text-sm font-semibold text-earth uppercase tracking-widest mb-4">Ledelsen</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-dark leading-tight">
+          Bestyrelsen
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-8 max-w-5xl mx-auto [&>*]:w-full [&>*]:sm:w-[calc(50%-1rem)] [&>*]:lg:w-[calc(33.333%-1.34rem)]">
+        <!-- Formand -->
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated text-center group">
+          <div class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center shadow-elevated" style="background: linear-gradient(135deg, #2D4A3E 0%, #3D6354 100%);">
+            <span class="font-display text-white font-bold text-2xl">JN</span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-1">Jens Nielsen</h3>
+          <p class="font-body text-earth font-medium text-sm uppercase tracking-wider mb-3">Formand</p>
+          <p class="font-body text-neutral-mid text-sm">Har været aktiv jæger i over 30 år og brænder for foreningens fællesskab.</p>
+        </div>
+
+        <!-- Næstformand -->
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated text-center group">
+          <div class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center shadow-elevated" style="background: linear-gradient(135deg, #8B6F47 0%, #A68A64 100%);">
+            <span class="font-display text-white font-bold text-2xl">PH</span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-1">Peter Hansen</h3>
+          <p class="font-body text-earth font-medium text-sm uppercase tracking-wider mb-3">Næstformand</p>
+          <p class="font-body text-neutral-mid text-sm">Engageret i jagtens traditioner og ansvarlig for mange af vores arrangementer.</p>
+        </div>
+
+        <!-- Kasserer -->
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated text-center group">
+          <div class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center shadow-elevated" style="background: linear-gradient(135deg, #1C2E28 0%, #2D4A3E 100%);">
+            <span class="font-display text-white font-bold text-2xl">KJ</span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-1">Karen Jensen</h3>
+          <p class="font-body text-earth font-medium text-sm uppercase tracking-wider mb-3">Kasserer</p>
+          <p class="font-body text-neutral-mid text-sm">Holder styr på foreningens økonomi og sikrer sund drift.</p>
+        </div>
+
+        <!-- Sekretær -->
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated text-center group">
+          <div class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center shadow-elevated" style="background: linear-gradient(135deg, #B85C38 0%, #8B6F47 100%);">
+            <span class="font-display text-white font-bold text-2xl">ML</span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-1">Morten Larsen</h3>
+          <p class="font-body text-earth font-medium text-sm uppercase tracking-wider mb-3">Sekretær</p>
+          <p class="font-body text-neutral-mid text-sm">Står for kommunikation og dokumentation i foreningen.</p>
+        </div>
+
+        <!-- Bestyrelsesmedlem -->
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-elevated text-center group">
+          <div class="w-24 h-24 mx-auto mb-5 rounded-full flex items-center justify-center shadow-elevated" style="background: linear-gradient(135deg, #3D6354 0%, #8B6F47 100%);">
+            <span class="font-display text-white font-bold text-2xl">AS</span>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-forest-dark mb-1">Anders Sørensen</h3>
+          <p class="font-body text-earth font-medium text-sm uppercase tracking-wider mb-3">Bestyrelsesmedlem</p>
+          <p class="font-body text-neutral-mid text-sm">Bidrager med idéer og praktisk hjælp til foreningens aktiviteter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest-dark text-neutral-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+              <span class="font-display text-white font-bold text-lg">H</span>
+            </div>
+            <span class="font-display text-white font-bold text-xl">Hostrup Jagt</span>
+          </div>
+          <p class="font-body text-neutral-light/60 text-sm leading-relaxed">Hostrup Sogns Jagtforening — tradition, fællesskab og naturoplevelser i Sydvestjylland.</p>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-semibold text-white mb-4">Genveje</h4>
+          <ul class="space-y-2">
+            <li><a href="om-foreningen.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Om Foreningen</a></li>
+            <li><a href="aktiviteter.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Aktiviteter</a></li>
+            <li><a href="kontakt.html" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Kontakt</a></li>
+            <li><a href="#" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Vedtægter</a></li>
+            <li><a href="#" class="font-body text-sm text-neutral-light/60 hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">Privatlivspolitik</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-lg font-semibold text-white mb-4">Kontakt</h4>
+          <div class="space-y-2 font-body text-sm text-neutral-light/60">
+            <p>Vestre Kravnsøvej</p>
+            <p>6710 Esbjerg V</p>
+            <p class="mt-3"><a href="mailto:kontakt@hostrupsognsjagtforening.dk" class="hover:text-white btn-spring inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-earth-light rounded">kontakt@hostrupsognsjagtforening.dk</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 mt-12 pt-8 text-center">
+        <p class="font-body text-xs text-neutral-light/40">&copy; 2026 Hostrup Sogns Jagtforening. Alle rettigheder forbeholdes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    function openMenu() { mobileMenu.classList.add('open'); mobileOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMenuFn() { mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    burger.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFn);
+    mobileOverlay.addEventListener('click', closeMenuFn);
+  </script>
+</body>
+</html>
